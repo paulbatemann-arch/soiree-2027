@@ -1,45 +1,43 @@
-// Soirée Nouvel An 2027 — Engine & Interactivity (Édition Valentine & Garance — 24 Invités)
+// Soirée Nouvel An 2027 — Engine & Interactivity (Soirée de Garance & Valentine)
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "nye_party_2027_state_v2";
+  const STORAGE_KEY = "nye_party_2027_state_v3";
   const CORE = window.PARTY_DATA_CORE;
   const MODES = window.PARTY_DATA_MODES;
 
-  const DEFAULT_CLANS = [
-    { id: "valentine", name: "✨ Team Valentine", score: 0 },
-    { id: "garance1", name: "🔥 Team Garance (Paul & co)", score: 0 },
-    { id: "garance2", name: "🍾 Team Garance (Phoebe & co)", score: 0 }
+  const DEFAULT_TEAMS = [
+    { id: "gold", name: "🥂 Équipe Champagne", score: 0 },
+    { id: "rose", name: "🔥 Équipe Minuit", score: 0 }
   ];
 
+  // Les groupes ("valentine", "garance1", "garance2") restent 100% invisibles en mémoire
+  // uniquement pour croiser intelligemment les personnes qui se connaissent moins !
   const DEFAULT_PLAYERS = [
-    // Groupe 1 : Valentine + 15 invités (16)
-    { name: "Valentine", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Apo", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Appoline", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Mathéo", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Lilou", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Arthur", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Jean", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Ayana", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Abellia", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Lisa", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Jade", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Eléa", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Julia", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Sarah", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Johanne", clan: "Team Valentine", present: true, inCouple: false },
-    { name: "Quentin", clan: "Team Valentine", present: true, inCouple: false },
-    // Groupe 2 : Garance + Paul, Enzo, Thomas, Maxime (vdpt) (5)
-    { name: "Garance", clan: "Team Garance 1", present: true, inCouple: false },
-    { name: "Paul", clan: "Team Garance 1", present: true, inCouple: false },
-    { name: "Enzo", clan: "Team Garance 1", present: true, inCouple: false },
-    { name: "Thomas", clan: "Team Garance 1", present: true, inCouple: false },
-    { name: "Maxime (vdpt)", clan: "Team Garance 1", present: true, inCouple: false },
-    // Groupe 3 : Phoebe, Maxou, Maxime (glnc) (3)
-    { name: "Phoebe", clan: "Team Garance 2", present: true, inCouple: false },
-    { name: "Maxou", clan: "Team Garance 2", present: true, inCouple: false },
-    { name: "Maxime (glnc)", clan: "Team Garance 2", present: true, inCouple: false }
+    { name: "Valentine", clan: "valentine", present: true, inCouple: false, missionId: 0 },
+    { name: "Apo", clan: "valentine", present: true, inCouple: false, missionId: 1 },
+    { name: "Appoline", clan: "valentine", present: true, inCouple: false, missionId: 2 },
+    { name: "Mathéo", clan: "valentine", present: true, inCouple: false, missionId: 3 },
+    { name: "Lilou", clan: "valentine", present: true, inCouple: false, missionId: 4 },
+    { name: "Arthur", clan: "valentine", present: true, inCouple: false, missionId: 5 },
+    { name: "Jean", clan: "valentine", present: true, inCouple: false, missionId: 6 },
+    { name: "Ayana", clan: "valentine", present: true, inCouple: false, missionId: 7 },
+    { name: "Abellia", clan: "valentine", present: true, inCouple: false, missionId: 8 },
+    { name: "Lisa", clan: "valentine", present: true, inCouple: false, missionId: 9 },
+    { name: "Jade", clan: "valentine", present: true, inCouple: false, missionId: 10 },
+    { name: "Eléa", clan: "valentine", present: true, inCouple: false, missionId: 11 },
+    { name: "Julia", clan: "valentine", present: true, inCouple: false, missionId: 12 },
+    { name: "Sarah", clan: "valentine", present: true, inCouple: false, missionId: 13 },
+    { name: "Johanne", clan: "valentine", present: true, inCouple: false, missionId: 14 },
+    { name: "Quentin", clan: "valentine", present: true, inCouple: false, missionId: 15 },
+    { name: "Garance", clan: "garance1", present: true, inCouple: false, missionId: 16 },
+    { name: "Paul", clan: "garance1", present: true, inCouple: false, missionId: 17 },
+    { name: "Enzo", clan: "garance1", present: true, inCouple: false, missionId: 18 },
+    { name: "Thomas", clan: "garance1", present: true, inCouple: false, missionId: 19 },
+    { name: "Maxime (vdpt)", clan: "garance1", present: true, inCouple: false, missionId: 20 },
+    { name: "Phoebe", clan: "garance2", present: true, inCouple: false, missionId: 21 },
+    { name: "Maxou", clan: "garance2", present: true, inCouple: false, missionId: 22 },
+    { name: "Maxime (glnc)", clan: "garance2", present: true, inCouple: false, missionId: 23 }
   ];
 
   let state = loadState();
@@ -53,11 +51,12 @@
   let todPhase = "pick";
   let todPlayerPair = null;
   let activeTimer = null;
-  let missionTab = "grid"; // Par défaut sur Multi-Téléphones (#01-#40) puisque le lien est partagé sur Snap/WhatsApp !
+  let missionTab = "grid";
   let revealedPassMission = null;
   let selectedGridMission = null;
+  let selectedGridLabel = null;
   let dossierTab = "input";
-  let dossierClanChoice = "🤐 100% Anonyme";
+  let dossierTagChoice = "🤐 Sans indice";
   let dossierPromptIdx = 0;
   let currentDossier = null;
   let audioCtx = null;
@@ -74,7 +73,7 @@
       soundOn: false,
       players: JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
       playerTurnQueue: [],
-      clans: JSON.parse(JSON.stringify(DEFAULT_CLANS)),
+      clans: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
       seen: {},
       takenMissions: [],
       doneGridMissions: [],
@@ -177,10 +176,11 @@
     };
   }
 
-  // ================= SMART COUPLE-AWARE & INTER-GROUP MATCHMAKING =================
+  // ================= HIDDEN INTER-CIRCLE & COUPLE-AWARE MATCHMAKING =================
   function pickTargetFor(jObj, candidatePool) {
     const others = candidatePool.filter((p) => p.name !== jObj.name);
     if (!others.length) return null;
+    // Utilisation silencieuse de la propriété clan en mémoire pour mélanger naturellement la soirée
     const diffClan = others.filter((p) => p.clan && jObj.clan && p.clan !== jObj.clan);
     const useDiff = diffClan.length > 0 && Math.random() < 0.72;
     const pool = useDiff ? diffClan : others;
@@ -191,16 +191,16 @@
     const active = getActivePlayers();
     if (active.length < 2) {
       const softTargets = [
-        "quelqu'un d'un autre groupe",
         "une personne à qui tu n'avais jamais parlé avant ce soir",
-        "quelqu'un en face de toi d'un autre clan",
-        "un(e) invité(e) que tu connais le moins ici"
+        "quelqu'un en face de toi",
+        "un(e) invité(e) que tu connais le moins ici",
+        "la personne de ton choix dans le salon"
       ];
       const hotTargets = [
-        "la personne célibataire de ton choix dans un autre groupe",
-        "la personne de ton choix dans la pièce",
-        "quelqu'un d'un autre groupe qui attire ton regard",
-        "la personne de ton choix dans le salon"
+        "la personne célibataire de ton choix dans la pièce",
+        "la personne de ton choix dans le salon",
+        "quelqu'un dans la pièce qui attire ton regard",
+        "un(e) invité(e) de ton choix"
       ];
       const tPool = level === 1 ? softTargets : hotTargets;
       return {
@@ -211,7 +211,6 @@
       };
     }
 
-    // Si c'est une carte séduction/bisou et que la protection couple est active, on pioche parmi les célibataires si possible !
     const singles = active.filter((p) => !p.inCouple);
     if (requireSingles && state.coupleSafe && singles.length >= 2) {
       const jSingle = singles[Math.floor(Math.random() * singles.length)];
@@ -219,15 +218,12 @@
       return {
         hasNames: true,
         joueur: jSingle.name,
-        joueurClan: jSingle.clan,
         joueurInCouple: false,
         cible: cSingle.name,
-        cibleClan: cSingle.clan,
         cibleInCouple: false
       };
     }
 
-    // File d'attente équitable (round-robin mélangé) pour que les 24 invités jouent autant
     const validNames = active.map((p) => p.name);
     state.playerTurnQueue = (state.playerTurnQueue || []).filter((n) => validNames.includes(n));
     if (state.playerTurnQueue.length === 0) {
@@ -236,7 +232,6 @@
     const jName = state.playerTurnQueue.shift();
     const jObj = active.find((p) => p.name === jName) || active[0];
 
-    // Si le joueur tiré est célibataire, on privilégie une cible célibataire au cas où une action hot tombe (en Action ou Vérité)
     let cObj = null;
     if (!jObj.inCouple && state.coupleSafe && singles.length >= 2) {
       cObj = pickTargetFor(jObj, singles);
@@ -249,10 +244,8 @@
     return {
       hasNames: true,
       joueur: jObj.name,
-      joueurClan: jObj.clan,
       joueurInCouple: Boolean(jObj.inCouple),
       cible: cObj.name,
-      cibleClan: cObj.clan,
       cibleInCouple: Boolean(cObj.inCouple)
     };
   }
@@ -271,7 +264,7 @@
 
     const p1 = state.alcoholMode ? "1 gorgée" : "5 squats";
     const p2 = state.alcoholMode ? "2 gorgées" : "1 mini-gage";
-    const p3 = state.alcoholMode ? "3 gorgées" : "1 gage du groupe";
+    const p3 = state.alcoholMode ? "3 gorgées" : "1 gage du salon";
     const p4 = state.alcoholMode ? "4 gorgées (ou 1 shot !)" : "1 gros gage collectif";
     txt = txt
       .replace(/\{penalite_1\}/g, p1)
@@ -334,7 +327,6 @@
     const actualKind = kind === "random" ? (Math.random() < 0.5 ? "truth" : "dare") : kind;
     const pool = MODES.tod[actualKind].filter((c) => c.level === lvl);
 
-    // Si le joueur actif est coché "En couple", privilégier une action fun/osée qui n'oblige pas à embrasser un autre joueur !
     const avoidRomance = actualKind === "dare" && state.coupleSafe && todPlayerPair && todPlayerPair.joueurInCouple;
     const drawn = drawFromDeck(
       `tod_${actualKind}_${lvl}`,
@@ -434,7 +426,7 @@
       currentCard = {
         mode: "chrono7",
         level: lvl,
-        actor: pair.hasNames ? `${pair.joueur} (${pair.joueurClan})` : "Le joueur désigné",
+        actor: pair.hasNames ? pair.joueur : "Le joueur désigné",
         text: drawn.item.text,
         progress: drawn.progress,
         timerLeft: null,
@@ -612,12 +604,12 @@
     return `
       <div class="hero-banner">
         <div class="hero-text">
-          <h1>Soirée Valentine & Garance 🥂</h1>
+          <h1>Soirée de Garance & Valentine 🥂</h1>
           <p>
             ${
               state.useNames
-                ? `<strong>${activeCount} invités actifs</strong> (${coupledCount} coché${coupledCount > 1 ? "s" : ""} 💍 en couple). Touche <strong>👥</strong> en haut pour modifier qui est présent ou en couple !`
-                : `<strong>Mode Grand Salon (sans prénoms)</strong> actif. Touche <strong>👥</strong> pour activer les 24 prénoms !`
+                ? `<strong>${activeCount} invités prêts</strong> (${coupledCount} coché${coupledCount > 1 ? "s" : ""} 💍 en couple). Touche <strong>💍 Couples</strong> pour ajuster les présents ou statuts !`
+                : `<strong>Mode Grand Salon (sans prénoms)</strong> actif. Touche <strong>👥</strong> pour activer les prénoms !`
             }
           </p>
         </div>
@@ -633,8 +625,8 @@
             <span class="mode-count">78 cartes • Style Picolo VIP</span>
           </div>
           <div>
-            <h2 class="mode-title">Roulette Chaos Inter-Groupes</h2>
-            <p class="mode-desc">Mélange automatiquement Team Valentine & Team Garance : défis flash, mini-jeux, virus & duels !</p>
+            <h2 class="mode-title">Roulette Chaos</h2>
+            <p class="mode-desc">Le mode tout-en-un : défis flash, mini-jeux collectifs, règles Virus automatiques, votes & duels !</p>
           </div>
         </button>
 
@@ -656,7 +648,7 @@
           </div>
           <div>
             <h2 class="mode-title">Action ou Vérité</h2>
-            <p class="mode-desc">Tire les invités présents (protège les couples) + bouton Joker.</p>
+            <p class="mode-desc">Tire au sort parmi les invités (protège les couples) + bouton Joker.</p>
           </div>
         </button>
 
@@ -700,7 +692,7 @@
           </div>
           <div>
             <h2 class="mode-title">Missions Secrètes</h2>
-            <p class="mode-desc">Chacun tire son numéro sur son tel et infiltre l'autre groupe avant minuit !</p>
+            <p class="mode-desc">Chacun clique sur son prénom sur son tel et tente sa mission avant minuit !</p>
           </div>
         </button>
 
@@ -717,7 +709,7 @@
       </div>
 
       <div class="home-footer-bar">
-        <button class="util-btn" id="btn-open-scores">🏆 Scores Clans</button>
+        <button class="util-btn" id="btn-open-scores">🏆 Scores</button>
         <button class="util-btn" id="btn-open-midnight">🎆 Minuit / Toast</button>
         <button class="util-btn" id="btn-open-share">📱 Lien / QR / TV</button>
       </div>
@@ -745,7 +737,7 @@
       jeu: "🎲 Mini-Jeu Collectif",
       regle: "🦠 Virus / Règle",
       vote: "🙋 Vote Collectif",
-      duel: "⚔️ Duel Inter-Groupes"
+      duel: "⚔️ Duel Face-à-Face"
     };
 
     let modeLabel = "";
@@ -804,8 +796,8 @@
         ${renderTimerBlockHTML(7, "🚨 TOP CHRONO (7.0s)", "💥 BUZZER ! Temps écoulé !")}
       `;
       subHint = state.alcoholMode
-        ? "Réussi = distribue 2 gorgées à l'autre groupe • Raté = bois 2 gorgées !"
-        : "Réussi = +1 pt pour ton clan • Raté = mini-gage !";
+        ? "Réussi = distribue 2 gorgées à qui tu veux • Raté = bois 2 gorgées !"
+        : "Réussi = +1 pt • Raté = mini-gage !";
     }
 
     const virusHTML =
@@ -896,11 +888,11 @@
     const popCls = animate ? "card-pop" : "";
 
     if (todPhase === "pick") {
-      const statusIcon = todPlayerPair && todPlayerPair.hasNames ? (todPlayerPair.joueurInCouple ? " • 💍 En couple" : " • 💚 Célib") : "";
+      const statusBadge = todPlayerPair && todPlayerPair.hasNames ? (todPlayerPair.joueurInCouple ? " (💍 En couple)" : " (💚 Célib)") : "";
       const whoLabel =
         todPlayerPair && todPlayerPair.hasNames
-          ? `${todPlayerPair.joueur} (${todPlayerPair.joueurClan}${statusIcon})`
-          : "Passez le téléphone à quelqu'un d'un autre groupe !";
+          ? `Au tour de : ${todPlayerPair.joueur}${statusBadge}`
+          : "Passez le téléphone au prochain joueur !";
 
       return `
         <div class="game-view">
@@ -930,7 +922,7 @@
               ${
                 todPlayerPair && todPlayerPair.hasNames
                   ? `<button class="nav-pill" id="btn-reroll-player">🔄 Tirer une autre personne</button>`
-                  : `<button class="nav-pill" id="btn-enable-names">👥 Activer les 24 prénoms</button>`
+                  : `<button class="nav-pill" id="btn-enable-names">👥 Activer les prénoms</button>`
               }
             </div>
           </div>
@@ -977,6 +969,24 @@
   }
 
   // ================= MISSIONS SECRÈTES VIEW =================
+  function getUnifiedMissionButtons() {
+    // Liste alphabétique unique de tous les invités + missions bonus pour les éventuels nouveaux arrivants !
+    const namedItems = state.players.map((p, i) => ({
+      label: p.name,
+      missionIdx: typeof p.missionId === "number" ? p.missionId % MODES.missions.length : (24 + i) % MODES.missions.length
+    }));
+    namedItems.sort((a, b) => a.label.localeCompare(b.label, "fr"));
+
+    const usedIndices = new Set(namedItems.map((x) => x.missionIdx));
+    const bonusItems = [];
+    for (let m = 0; m < MODES.missions.length; m++) {
+      if (!usedIndices.has(m)) {
+        bonusItems.push({ label: `Invité +${bonusItems.length + 1}`, missionIdx: m });
+      }
+    }
+    return [...namedItems, ...bonusItems];
+  }
+
   function renderMissionsHTML() {
     const total = MODES.missions.length;
     const takenCount = state.takenMissions.length;
@@ -1008,9 +1018,8 @@
     } else {
       if (selectedGridMission !== null) {
         const isDone = state.doneGridMissions.includes(selectedGridMission);
-        const assignedGuest = DEFAULT_PLAYERS[selectedGridMission] ? ` (${DEFAULT_PLAYERS[selectedGridMission].name})` : "";
         inner = `
-          <p class="card-kicker">📱 MISSION #${String(selectedGridMission + 1).padStart(2, "0")}${escapeHtml(assignedGuest)}</p>
+          <p class="card-kicker">📱 MISSION DE ${escapeHtml((selectedGridLabel || "").toUpperCase())}</p>
           <p class="card-main-text" style="font-size:1.2rem;">${escapeHtml(MODES.missions[selectedGridMission])}</p>
           <div style="display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap;">
             <button class="btn ${isDone ? "btn-secondary" : "btn-gold"}" id="btn-toggle-mission-done">
@@ -1020,17 +1029,15 @@
           </div>
         `;
       } else {
-        // Les 24 premiers numéros portent directement le prénom de chaque invité pour que chacun ait SA mission perso sur Snap/WhatsApp sans doublon ! + #25-#40 bonus !
-        const buttons = MODES.missions
-          .map((_, idx) => {
-            const done = state.doneGridMissions.includes(idx);
-            const guest = DEFAULT_PLAYERS[idx];
-            const label = guest ? `${guest.name}` : `Bonus #${idx + 1}`;
-            return `<button class="mission-num-btn ${done ? "done" : ""}" data-mnum="${idx}" style="font-size:0.74rem;padding:10px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(label)}${done ? " ✓" : ""}</button>`;
+        const items = getUnifiedMissionButtons();
+        const buttons = items
+          .map((it) => {
+            const done = state.doneGridMissions.includes(it.missionIdx);
+            return `<button class="mission-num-btn ${done ? "done" : ""}" data-mnum="${it.missionIdx}" data-mlabel="${escapeHtml(it.label)}" style="font-size:0.75rem;padding:10px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(it.label)}${done ? " ✓" : ""}</button>`;
           })
           .join("");
         inner = `
-          <p class="card-subhint" style="margin:0;">Chacun clique uniquement sur <strong>SON propre prénom</strong> sur son téléphone (ne trichez pas en regardant les autres !) :</p>
+          <p class="card-subhint" style="margin:0;">Chacun clique uniquement sur <strong>SON propre prénom</strong> sur son téléphone (sans regarder les autres !) :</p>
           <div class="missions-number-grid" style="grid-template-columns: repeat(3, 1fr);">${buttons}</div>
         `;
       }
@@ -1098,6 +1105,7 @@
     document.querySelectorAll("[data-mnum]").forEach((b) => {
       b.addEventListener("click", () => {
         selectedGridMission = Number(b.dataset.mnum);
+        selectedGridLabel = b.dataset.mlabel || "";
         render();
       });
     });
@@ -1122,7 +1130,7 @@
     const total = state.dossiers.length;
     const unplayed = state.dossiers.filter((d) => !d.played).length;
 
-    const clans = ["🤐 100% Anonyme", "✨ Team Valentine", "🔥 Team Garance (Paul & co)", "🍾 Team Garance (Phoebe & co)"];
+    const tags = ["🤐 Sans indice", "🍻 Dossier Soirée", "💘 Dossier Ex / Crush", "🔥 Dossier +18"];
 
     let content = "";
     if (dossierTab === "input") {
@@ -1132,10 +1140,10 @@
         <p class="card-subhint" id="dossier-idea-box" style="margin:0;color:#fde68a;">${escapeHtml(promptIdea)}</p>
         <textarea id="dossier-textarea" class="dossier-input" maxlength="280" placeholder="Faites tourner 1 seul téléphone : écris une anecdote vraie, folle ou inavouable..."></textarea>
         <div class="clan-chips">
-          ${clans
+          ${tags
             .map(
-              (c) =>
-                `<button type="button" class="clan-chip ${dossierClanChoice === c ? "active" : ""}" data-dclan="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+              (t) =>
+                `<button type="button" class="clan-chip ${dossierTagChoice === t ? "active" : ""}" data-dtag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
             )
             .join("")}
         </div>
@@ -1154,12 +1162,12 @@
       } else if (!currentDossier) {
         content = `
           <p class="card-kicker">🕵️ L'Enquête du Salon (${unplayed} non lus sur ${total})</p>
-          <p class="card-main-text" style="font-size:1.2rem;">Prêts à découvrir ce que cachent les invités de Valentine & Garance ?</p>
+          <p class="card-main-text" style="font-size:1.2rem;">Prêts à découvrir ce que cachent les invités ce soir ?</p>
           <button class="btn btn-primary" id="btn-draw-dossier">🔥 Tirer un Dossier Anonyme</button>
         `;
       } else {
         content = `
-          <span class="badge badge-lvl-2">Indice : ${escapeHtml(currentDossier.clan)}</span>
+          <span class="badge badge-lvl-2">${escapeHtml(currentDossier.clan || "🤐 Dossier Anonyme")}</span>
           <p class="card-main-text">« ${escapeHtml(currentDossier.text)} »</p>
           <div class="couple-note">45s pour interroger les suspects, puis votez à 3-2-1 ! Coupable démasqué = il boit et raconte tout. Salon trompé = tout le salon boit !</div>
           <button class="btn btn-primary" id="btn-draw-dossier" style="width:100%;">Suivant (${unplayed} restant${unplayed > 1 ? "s" : ""}) →</button>
@@ -1193,10 +1201,10 @@
       });
     });
 
-    document.querySelectorAll("[data-dclan]").forEach((b) => {
+    document.querySelectorAll("[data-dtag]").forEach((b) => {
       b.addEventListener("click", () => {
-        dossierClanChoice = b.dataset.dclan;
-        document.querySelectorAll("[data-dclan]").forEach((el) => el.classList.toggle("active", el.dataset.dclan === dossierClanChoice));
+        dossierTagChoice = b.dataset.dtag;
+        document.querySelectorAll("[data-dtag]").forEach((el) => el.classList.toggle("active", el.dataset.dtag === dossierTagChoice));
       });
     });
 
@@ -1217,7 +1225,7 @@
       state.dossiers.push({
         id: Date.now() + Math.random(),
         text: val,
-        clan: dossierClanChoice,
+        clan: dossierTagChoice,
         played: false
       });
       saveState();
@@ -1249,7 +1257,7 @@
     });
   }
 
-  // ================= DIALOG MODALS (Welcome / Couples & Players, Settings, Midnight, Share) =================
+  // ================= UNIFIED GUEST LIST & COUPLE SETUP MODAL =================
   function setupDialogLightDismiss(dlg) {
     dlg.addEventListener("click", (e) => {
       if (e.target === dlg) {
@@ -1265,50 +1273,31 @@
     const body = document.getElementById("modal-body");
     const scrollPos = body.scrollTop;
 
-    const groupsMeta = [
-      { key: "Team Valentine", label: "✨ Groupe Valentine (Organisatrice)" },
-      { key: "Team Garance 1", label: "🔥 Groupe Garance — Paul & co" },
-      { key: "Team Garance 2", label: "🍾 Groupe Garance — Phoebe & co" }
-    ];
+    // Liste unique triée par ordre alphabétique (aucune séparation ni mention de groupe affichée !)
+    const sortedPlayers = state.players
+      .map((p, idx) => ({ p, idx }))
+      .sort((a, b) => a.p.name.localeCompare(b.p.name, "fr"));
 
-    const groupsHTML = groupsMeta
-      .map((g) => {
-        const members = state.players
-          .map((p, idx) => ({ p, idx }))
-          .filter((item) => item.p.clan === g.key);
-        if (!members.length) return "";
-        const presentInGroup = members.filter((m) => m.p.present !== false).length;
+    const presentTotal = state.players.filter((p) => p.present !== false).length;
 
-        const rows = members
-          .map(({ p, idx }) => {
-            const isPresent = p.present !== false;
-            const isCoupled = Boolean(p.inCouple);
-            return `
-              <div class="roster-row ${isPresent ? "" : "absent"}">
-                <button type="button" class="roster-presence-btn" data-tog-present="${idx}">
-                  <span class="roster-check">${isPresent ? "✓" : ""}</span>
-                  <span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</span>
-                </button>
-                <button type="button" class="roster-couple-btn ${isCoupled ? "coupled" : ""}" data-tog-couple="${idx}">
-                  ${isCoupled ? "💍 En couple" : "💚 Célib"}
-                </button>
-                ${
-                  idx >= DEFAULT_PLAYERS.length
-                    ? `<button type="button" class="roster-del-btn" data-del-player="${idx}" title="Supprimer">✕</button>`
-                    : ""
-                }
-              </div>
-            `;
-          })
-          .join("");
-
+    const unifiedRowsHTML = sortedPlayers
+      .map(({ p, idx }) => {
+        const isPresent = p.present !== false;
+        const isCoupled = Boolean(p.inCouple);
         return `
-          <div class="roster-group-block">
-            <div class="roster-group-title">
-              <span>${escapeHtml(g.label)}</span>
-              <span style="opacity:0.75;font-size:0.72rem;">${presentInGroup}/${members.length} présents</span>
-            </div>
-            <div class="roster-list">${rows}</div>
+          <div class="roster-row ${isPresent ? "" : "absent"}">
+            <button type="button" class="roster-presence-btn" data-tog-present="${idx}">
+              <span class="roster-check">${isPresent ? "✓" : ""}</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</span>
+            </button>
+            <button type="button" class="roster-couple-btn ${isCoupled ? "coupled" : ""}" data-tog-couple="${idx}">
+              ${isCoupled ? "💍 En couple" : "💚 Célib"}
+            </button>
+            ${
+              idx >= DEFAULT_PLAYERS.length
+                ? `<button type="button" class="roster-del-btn" data-del-player="${idx}" title="Supprimer">✕</button>`
+                : ""
+            }
           </div>
         `;
       })
@@ -1331,18 +1320,18 @@
 
     body.innerHTML = `
       <div class="sheet-header">
-        <h2>${isWelcome ? "🥂 Config Express (24 Invités)" : "👥 Invités, Couples & Clans"}</h2>
+        <h2>${isWelcome ? "🥂 Invités & Statuts Couples" : "👥 Invités & Couples"}</h2>
         <button class="close-btn" id="dlg-close">✕</button>
       </div>
 
       <p class="card-subhint" style="margin:0;text-align:left;line-height:1.38;">
-        Coche qui est <strong>💍 En couple</strong> (protégés automatiquement sur les défis séduction/bisous !) et décoche les absents si besoin :
+        Coche qui est <strong>💍 En couple</strong> (protégés sur les défis séduction/bisous) et décoche les éventuels absents :
       </p>
 
       <div class="setting-row" style="padding:10px 12px;">
         <div class="setting-info">
-          <strong>Tirer les prénoms dans les cartes</strong>
-          <span>Désactive si tu préfères jouer sans prénoms affichés</span>
+          <strong>Afficher les prénoms dans les cartes</strong>
+          <span>${presentTotal}/${state.players.length} invités présents sélectionnés</span>
         </div>
         <button class="toggle-pill ${state.useNames ? "on" : ""}" id="tog-use-names">
           ${state.useNames ? "🎯 Prénoms ON" : "🌐 Sans prénoms"}
@@ -1352,20 +1341,25 @@
       ${
         initialSection === "scores"
           ? `<div>
-              <p class="roster-group-title" style="margin-top:0;">🏆 Score de la Guerre des Clans</p>
+              <p class="roster-group-title" style="margin-top:0;">🏆 Compteur de Points (Équipes Mixtes)</p>
               <div style="display:flex;flex-direction:column;gap:6px;">${scoresHTML}</div>
             </div>`
           : ""
       }
 
-      ${groupsHTML}
+      <div class="roster-group-block">
+        <div class="roster-group-title">
+          <span>🎉 Tous les invités (${presentTotal} présents)</span>
+          <span style="opacity:0.75;font-size:0.72rem;">Ordre A-Z</span>
+        </div>
+        <div class="roster-list">${unifiedRowsHTML}</div>
+      </div>
 
       <form class="player-add-form" id="form-add-player" style="margin-top:4px;">
-        <input class="text-field" id="inp-player-name" placeholder="Ajouter un +1 / invité..." maxlength="24" autocomplete="off" />
-        <select class="text-field" id="inp-player-clan" style="max-width:138px;">
-          <option value="Team Valentine">✨ Valentine</option>
-          <option value="Team Garance 1">🔥 Garance 1</option>
-          <option value="Team Garance 2">🍾 Garance 2</option>
+        <input class="text-field" id="inp-player-name" placeholder="Ajouter quelqu'un..." maxlength="24" autocomplete="off" />
+        <select class="text-field" id="inp-player-clan" style="max-width:168px;">
+          <option value="valentine">Invité(e) Valentine</option>
+          <option value="garance1">Invité(e) Garance</option>
         </select>
         <button type="submit" class="btn btn-secondary" style="padding:10px 14px;">+</button>
       </form>
@@ -1373,7 +1367,7 @@
       ${
         initialSection !== "scores"
           ? `<div>
-              <p class="roster-group-title">🏆 Score de la Guerre des Clans</p>
+              <p class="roster-group-title">🏆 Compteur de Points (Optionnel)</p>
               <div style="display:flex;flex-direction:column;gap:6px;">${scoresHTML}</div>
             </div>`
           : ""
@@ -1381,7 +1375,7 @@
 
       <div class="sticky-sheet-footer">
         <button class="btn btn-gold" id="btn-finish-setup" style="width:100%;">
-          🚀 C'est parti — Lancer la Soirée !
+          🚀 Valider & Lancer la Soirée !
         </button>
       </div>
     `;
@@ -1449,7 +1443,13 @@
       const clanSel = document.getElementById("inp-player-clan");
       const name = (inp.value || "").trim();
       if (!name) return;
-      state.players.push({ name, clan: clanSel.value, present: true, inCouple: false });
+      state.players.push({
+        name,
+        clan: clanSel.value,
+        present: true,
+        inCouple: false,
+        missionId: (24 + state.players.length) % MODES.missions.length
+      });
       saveState();
       openPlayersModal(initialSection, isWelcome);
       render();
@@ -1792,7 +1792,6 @@
 
     render();
 
-    // Au premier lancement, ouvrir automatiquement l'écran express "Qui est en couple / présent ?"
     if (!state.setupDone) {
       setTimeout(() => openPlayersModal("roster", true), 180);
     }

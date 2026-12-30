@@ -1,4 +1,4 @@
-const CACHE_NAME = "nye-party-2027-v2";
+const CACHE_NAME = "nye-party-2027-v4";
 const ASSETS = ["./", "./index.html", "./styles.css", "./data-core.js", "./data-modes.js", "./app.js", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
@@ -13,8 +13,16 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-First : récupère toujours la toute dernière version en ligne, et bascule sur le cache si hors-ligne !
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
