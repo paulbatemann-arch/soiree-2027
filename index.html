@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="🥂 Soirée Nouvel An 2027 — Jeux & Missions Secrètes" />
+  <meta property="og:description" content="8 jeux de soirée (Brise-Glace, Spicy, Hard +18), 40 Missions Secrètes avant Minuit & Boîte à Dossiers !" />
+  <meta property="og:type" content="website" />
+  <title>Soirée Nouvel An 2027 🥂 — Jeux & Défis</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-intensity="1">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Barre du haut -->
+    <header class="top-bar">
+      <button class="brand-btn" id="nav-left-btn" type="button">
+        <span class="brand-title">🥂 NOUVEL AN 2027</span>
+      </button>
+
+      <div class="top-actions">
+        <button class="nav-pill midnight-pill" id="btn-top-midnight" type="button" title="Décompte de Minuit">
+          <span>🕛</span>
+          <span id="midnight-pill-text">--:--:--</span>
+        </button>
+        <button class="nav-pill" id="btn-top-players" type="button" title="Joueurs & Scores des Clans">
+          <span>👥</span>
+          <span id="players-count-label">25+</span>
+        </button>
+        <button class="nav-pill" id="btn-top-settings" type="button" aria-label="Réglages" title="Réglages">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- Curseur d'intensité permanent -->
+    <nav class="intensity-bar" aria-label="Niveau d'intensité">
+      <button class="intensity-btn active" type="button" data-lvl="1">
+        <span class="emo">🥂</span>
+        <span>Brise-Glace</span>
+      </button>
+      <button class="intensity-btn" type="button" data-lvl="2">
+        <span class="emo">🌶️</span>
+        <span>Spicy</span>
+      </button>
+      <button class="intensity-btn" type="button" data-lvl="3">
+        <span class="emo">🔥</span>
+        <span>Hard +18</span>
+      </button>
+      <button class="intensity-btn" type="button" data-lvl="auto">
+        <span class="emo">🌪️</span>
+        <span>Progressif</span>
+      </button>
+    </nav>
+
+    <!-- Contenu dynamique -->
+    <main id="app-view" class="game-view"></main>
+  </div>
+
+  <!-- Fenêtre modale native (Réglages, Joueurs, Minuit, Partage) -->
+  <dialog id="modal-sheet" class="sheet">
+    <div id="modal-body" class="sheet-inner"></div>
+  </dialog>
+
+  <script src="data-core.js"></script>
+  <script src="data-modes.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
