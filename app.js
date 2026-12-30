@@ -600,6 +600,13 @@
 
   function renderHomeHTML() {
     const dossierCount = state.dossiers.length;
+    const chaosCount = CORE.chaos.length;
+    const nhieCount = CORE.nhie.length;
+    const todCount = MODES.tod.truth.length + MODES.tod.dare.length;
+    const mlCount = CORE.mostLikely.length;
+    const splitCount = MODES.splitRoom.length;
+    const chronoCount = MODES.chrono7.length;
+    const missionCount = MODES.missions.length;
     const activeCount = getActivePlayers().length;
     const coupledCount = getActivePlayers().filter((p) => p.inCouple).length;
     const modeSummary =
@@ -624,7 +631,7 @@
         <button class="mode-card featured" data-open-mode="chaos">
           <div class="mode-top">
             <span class="mode-icon">🎲</span>
-            <span class="mode-count">78 cartes • Style Picolo VIP</span>
+            <span class="mode-count">${chaosCount} cartes • Style Picolo VIP</span>
           </div>
           <div>
             <h2 class="mode-title">Roulette Chaos</h2>
@@ -635,7 +642,7 @@
         <button class="mode-card" data-open-mode="nhie">
           <div class="mode-top">
             <span class="mode-icon">🍹</span>
-            <span class="mode-count">105 cartes</span>
+            <span class="mode-count">${nhieCount} cartes</span>
           </div>
           <div>
             <h2 class="mode-title">Je n'ai jamais</h2>
@@ -646,7 +653,7 @@
         <button class="mode-card" data-open-mode="tod">
           <div class="mode-top">
             <span class="mode-icon">🔥</span>
-            <span class="mode-count">142 cartes</span>
+            <span class="mode-count">${todCount} cartes</span>
           </div>
           <div>
             <h2 class="mode-title">Action ou Vérité</h2>
@@ -657,7 +664,7 @@
         <button class="mode-card" data-open-mode="mostLikely">
           <div class="mode-top">
             <span class="mode-icon">👉</span>
-            <span class="mode-count">75 cartes</span>
+            <span class="mode-count">${mlCount} cartes</span>
           </div>
           <div>
             <h2 class="mode-title">Qui dans la pièce...</h2>
@@ -668,7 +675,7 @@
         <button class="mode-card" data-open-mode="splitRoom">
           <div class="mode-top">
             <span class="mode-icon">⚡</span>
-            <span class="mode-count">60 duels</span>
+            <span class="mode-count">${splitCount} duels</span>
           </div>
           <div>
             <h2 class="mode-title">Salon Coupé en 2</h2>
@@ -679,7 +686,7 @@
         <button class="mode-card" data-open-mode="chrono7">
           <div class="mode-top">
             <span class="mode-icon">⏱️</span>
-            <span class="mode-count">66 défis</span>
+            <span class="mode-count">${chronoCount} défis</span>
           </div>
           <div>
             <h2 class="mode-title">7 Secondes Chrono</h2>
@@ -690,7 +697,7 @@
         <button class="mode-card" data-open-mode="missions">
           <div class="mode-top">
             <span class="mode-icon">🕵️</span>
-            <span class="mode-count">40 missions</span>
+            <span class="mode-count">${missionCount} missions</span>
           </div>
           <div>
             <h2 class="mode-title">Missions Secrètes</h2>

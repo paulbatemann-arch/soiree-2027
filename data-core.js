@@ -30,6 +30,14 @@ window.PARTY_DATA_CORE = {
     { level: 1, tag: "defi", title: "Toast Improvisé", text: "{joueur} monte sur une chaise (ou debout au centre) et improvise un discours ultra solennel de 15 secondes pour porter un toast à {cible}." },
     { level: 1, tag: "vote", title: "Célibataires vs En Couple", text: "S'il y a plus de célibataires dans la pièce, les couples prennent {penalite_2}. Sinon, ce sont tous les célibataires qui trinquent !" },
     { level: 1, tag: "duel", title: "Devine l'Âge & le Mois", text: "{joueur} doit deviner le signe astro (ou la saison de naissance) de {cible} du premier coup. Gagné = distribue {penalite_3}, perdu = prends {penalite_1}." },
+    { level: 1, tag: "jeu", title: "Tour de Table : Séries & Films", text: "Catégorie : Films ou séries Netflix que tout le monde a vus ! En partant de {joueur}, le premier qui sèche ou répète prend {penalite_2}." },
+    { level: 1, tag: "vote", title: "Les Rois du Ghosting Amical", text: "Tous ceux qui mettent plus de 24h à répondre aux messages dans les groupes WhatsApp/Snap prennent {penalite_2}." },
+    { level: 1, tag: "defi", title: "Playlist Roulette", text: "{joueur} ouvre Spotify/Apple Music, lance ses titres likés en aléatoire et fait écouter les 15 premières secondes du morceau qui tombe. Si le salon juge ça honteux : {penalite_2} !" },
+    { level: 1, tag: "regle", title: "VIRUS : Le Mot « Genre »", text: "Pendant 8 cartes, interdit de dire « GENRE » ou « DU COUP » ! À chaque fois que ça échappe à quelqu'un = {penalite_1} immédiate." },
+    { level: 1, tag: "duel", title: "Battle de Pouce", text: "{joueur} et {cible} font une bataille de pouces en 10 secondes max ! Le perdant prend {penalite_2}." },
+    { level: 1, tag: "vote", title: "Les Cordon-Bleus (ou pas)", text: "Ceux qui ont commandé UberEats / Deliveroo plus de 2 fois cette semaine prennent {penalite_2}." },
+    { level: 1, tag: "defi", title: "Interview Express", text: "{cible} a 20 secondes pour poser 3 questions rafale à {joueur} qui doit répondre du tac au tac sans réfléchir. Hésitation = {penalite_2} !" },
+    { level: 1, tag: "jeu", title: "Ni Oui Ni Non Express", text: "Tout le salon peut bombarder {joueur} de questions pendant 25 secondes : s'il/elle dit « Oui », « Ouais » ou « Non », c'est {penalite_3} ! S'il/elle tient bon, il/elle distribue {penalite_4} !" },
 
     // ================= LEVEL 2 : SPICY & DOSSIERS (26 cartes) =================
     { level: 2, tag: "defi", title: "Historique Insta", text: "{joueur} ouvre sa barre de recherche Instagram et lit à voix haute les 3 derniers comptes recherchés. Refus = {penalite_3} !" },
@@ -58,6 +66,14 @@ window.PARTY_DATA_CORE = {
     { level: 2, tag: "defi", title: "Photo Dossier", text: "{joueur} montre sa pire photo d'identité / permis / carte étudiante à ses 4 voisins les plus proches, ou prend {penalite_2}." },
     { level: 2, tag: "vote", title: "Walk of Shame", text: "Tous ceux qui sont déjà rentrés chez eux le lendemain matin dans leur tenue de soirée de la veille prennent {penalite_2}." },
     { level: 2, tag: "duel", title: "Battle d'Imitation", text: "{joueur} imite quelqu'un de la soirée pendant 15 secondes : si le salon devine de qui il s'agit, la personne imitée prend {penalite_2} (sinon c'est {joueur}) !" },
+    { level: 2, tag: "vote", title: "Rêves Étranges", text: "Tous ceux qui ont déjà fait un rêve très chaud ou bizarre impliquant un(e) ami(e) prennent {penalite_2}." },
+    { level: 2, tag: "defi", title: "3e Abonnement Suggéré", text: "{joueur} tape la première lettre du prénom de {cible} dans la recherche Instagram et annonce la 1re personne qui sort ! Refus = {penalite_3}." },
+    { level: 2, tag: "jeu", title: "Catégorie : Pires Excuses de Rupture", text: "Tour de cercle en partant de {joueur} : citez une phrase bateau pour larguer quelqu'un. Le premier qui sèche prend {penalite_2}." },
+    { level: 2, tag: "regle", title: "VIRUS : Regard Interdit", text: "Pendant 6 cartes, {joueur} n'a plus le droit de croiser le regard de {cible}. À chaque fois que {cible} réussit à capter son regard : {penalite_1} pour {joueur} !" },
+    { level: 2, tag: "vote", title: "Double Vie", text: "Tous ceux qui ont un compte secondaire / finsta ou qui espionnent des stories en mode avion prennent {penalite_2}." },
+    { level: 2, tag: "defi", title: "Compliment Dangereux", text: "{joueur} doit dire à {cible} la toute première chose qu'il/elle remarquerait s'ils se croisaient sur une appli de rencontre." },
+    { level: 2, tag: "duel", title: "Qui Ment le Mieux ?", text: "{joueur} et {cible} racontent chacun en 10 secondes leur « pire râteau » (vrai ou inventé). Le salon vote pour l'histoire la plus drôle, le perdant prend {penalite_2}." },
+    { level: 2, tag: "vote", title: "Retour de Flamme", text: "Ceux qui ont encore le numéro de leur ex non bloqué et enregistré avec un surnom prennent {penalite_2}." },
 
     // ================= LEVEL 3 : HARD & HOT +18 (26 cartes) =================
     { level: 3, tag: "defi", title: "Frisson à l'Aveugle", text: "{joueur} ferme les yeux. Quelqu'un choisi silencieusement par le groupe vient lui souffler doucement dans le cou (ou lui faire un bisou dans le cou). Si {joueur} devine qui c'est du premier coup, le mystérieux boit {penalite_3}, sinon c'est {joueur} ! {variante_couple}" },
@@ -85,7 +101,15 @@ window.PARTY_DATA_CORE = {
     { level: 3, tag: "vote", title: "Double Ration", text: "Tous ceux qui l'ont déjà fait avec 2 personnes différentes au cours de la même semaine prennent {penalite_3} !" },
     { level: 3, tag: "defi", title: "Sexto en Direct", text: "{joueur} doit dicter à voix haute le début du sexto le plus efficace qu'il/elle enverrait pour faire venir quelqu'un chez lui/elle à 2h du mat. Le salon note sur 10 (< 6/10 = {penalite_2})." },
     { level: 3, tag: "vote", title: "Caméra Cachée", text: "Ceux qui se sont déjà filmés (ou pris en photo) pendant l'acte prennent {penalite_3}." },
-    { level: 3, tag: "defi", title: "Baiser de Minuit Anticipé", text: "Si {joueur} et {cible} sont tous les deux célibataires et d'accord : bisou de 3 secondes (sinon bisou dans le cou ou {penalite_3} chacun !). {variante_couple}" }
+    { level: 3, tag: "defi", title: "Baiser de Minuit Anticipé", text: "Si {joueur} et {cible} sont tous les deux célibataires et d'accord : bisou de 3 secondes (sinon bisou dans le cou ou {penalite_3} chacun !). {variante_couple}" },
+    { level: 3, tag: "vote", title: "Silence Coupable", text: "Tous ceux qui l'ont déjà fait dans un lit qui n'était NI le leur NI celui de leur partenaire (lit d'un pote, parents, Airbnb commun...) prennent {penalite_2} !" },
+    { level: 3, tag: "defi", title: "Pouls Accéléré", text: "{cible} pose deux doigts dans le cou de {joueur} pour sentir son pouls pendant que {joueur} doit lui dire son plus gros fantasme à l'oreille sans bégayer ! {variante_couple}" },
+    { level: 3, tag: "jeu", title: "Catégorie +18 : Synonymes Coquins", text: "Tour de cercle : donnez un surnom/synonyme pour le sexe masculin ou féminin. Le premier qui répète ou sèche prend {penalite_2} !" },
+    { level: 3, tag: "vote", title: "Réveil Décalé", text: "Tous ceux qui se sont déjà réveillés nus à côté de quelqu'un en se demandant « Attends, qu'est-ce que j'ai fait hier soir ?! » prennent {penalite_3}." },
+    { level: 3, tag: "defi", title: "Défi du Bandeau", text: "{joueur} ferme les yeux : 3 volontaires lui effleurent le dos de la main ou la joue, et {joueur} doit choisir lequel était le plus sensuel avant d'ouvrir les yeux ! {variante_couple}" },
+    { level: 3, tag: "duel", title: "Duel de Regards à 5 cm", text: "{joueur} et {cible} approchent leur visage à 5 cm l'un de l'autre pendant 12 secondes sans rire ni reculer. Le premier qui craque prend {penalite_3} ! {variante_couple}" },
+    { level: 3, tag: "vote", title: "Douche à Deux", text: "Tous ceux qui ont déjà pris une douche (ou un bain) très chaude à deux cette année prennent {penalite_2}." },
+    { level: 3, tag: "defi", title: "Vérité Sans Sortie", text: "{cible} pose une question +18 de son choix à {joueur}. Si {joueur} refuse de répondre honnêtement : {penalite_4} !" }
   ],
 
   // 2. JE N'AI JAMAIS (105 cartes : tout le monde joue en même temps !)
@@ -126,6 +150,16 @@ window.PARTY_DATA_CORE = {
     { level: 1, text: "Je n'ai jamais passé une nuit blanche entière sans dormir jusqu'au petit-déj." },
     { level: 1, text: "Je n'ai jamais oublié l'anniversaire d'un(e) de mes meilleur(e)s ami(e)s." },
     { level: 1, text: "Je n'ai jamais eu un fou rire incontrôlable au pire moment possible." },
+    { level: 1, text: "Je n'ai jamais fait semblant de connaître les paroles d'une chanson en soirée en bougeant juste les lèvres." },
+    { level: 1, text: "Je n'ai jamais stalké le profil d'un inconnu croisé dans le train ou dans un bar." },
+    { level: 1, text: "Je n'ai jamais laissé brûler un plat basique (pâtes, riz, pizza) en l'oubliant sur le feu." },
+    { level: 1, text: "Je n'ai jamais prétendu avoir lu un livre ou vu un film classique juste pour ne pas passer pour un inculte." },
+    { level: 1, text: "Je n'ai jamais envoyé un message pour critiquer quelqu'un... directement à la personne que je critiquais !" },
+    { level: 1, text: "Je n'ai jamais gardé un bracelet de festival ou de boîte pendant plusieurs jours après." },
+    { level: 1, text: "Je n'ai jamais pris une photo en BeReal en mettant en scène ma vie alors que je ne faisais rien pendant 6 heures." },
+    { level: 1, text: "Je n'ai jamais négocié avec moi-même 8 réveils d'affilée le matin avant d'abandonner." },
+    { level: 1, text: "Je n'ai jamais raconté un mytho à un chauffeur Uber sur ma vie pour le fun." },
+    { level: 1, text: "Je n'ai jamais acheté un abonnement de salle de sport pour y aller moins de 4 fois en 6 mois." },
 
     // ================= LEVEL 2 : SPICY & DOSSIERS (35 cartes) =================
     { level: 2, text: "Je n'ai jamais embrassé quelqu'un à minuit pile un soir de Nouvel An." },
@@ -163,6 +197,16 @@ window.PARTY_DATA_CORE = {
     { level: 2, text: "Je n'ai jamais fantasmé sur le/la partenaire de quelqu'un que je connais." },
     { level: 2, text: "Je n'ai jamais glissé dans les DM d'un(e) inconnu(e) avec juste une flamme 🔥 et réussi à conclure." },
     { level: 2, text: "Je n'ai jamais surpris deux personnes en pleine action en ouvrant la mauvaise porte en soirée." },
+    { level: 2, text: "Je n'ai jamais fait croire à quelqu'un que mon téléphone n'avait plus de batterie pour ne pas lui répondre." },
+    { level: 2, text: "Je n'ai jamais eu un coup de foudre d'une soirée pour quelqu'un que je n'ai plus jamais revu." },
+    { level: 2, text: "Je n'ai jamais demandé à mes potes d'analyser mot par mot un message de 2 lignes reçu d'un crush." },
+    { level: 2, text: "Je n'ai jamais embrassé quelqu'un lors d'un Action ou Vérité." },
+    { level: 2, text: "Je n'ai jamais menti à un date sur la raison pour laquelle j'étais célibataire." },
+    { level: 2, text: "Je n'ai jamais regretté d'avoir présenté un flirt à mon groupe d'amis." },
+    { level: 2, text: "Je n'ai jamais gardé secret un baiser avec quelqu'un que mes amis connaissent très bien." },
+    { level: 2, text: "Je n'ai jamais fait exprès de poster une story sexy uniquement pour qu'UNE personne précise la voie." },
+    { level: 2, text: "Je n'ai jamais eu un date avec quelqu'un rencontré en soirée alors que j'avais oublié à quoi il/elle ressemblait à jeun." },
+    { level: 2, text: "Je n'ai jamais recalé quelqu'un qui me plaisait juste par excès de fierté." },
 
     // ================= LEVEL 3 : HARD & HOT +18 (35 cartes) =================
     { level: 3, text: "Je n'ai jamais couché avec quelqu'un moins de 3 heures après l'avoir rencontré(e)." },
@@ -199,7 +243,17 @@ window.PARTY_DATA_CORE = {
     { level: 3, text: "Je n'ai jamais couché avec mon/ma coloc ou voisin(e) d'immeuble." },
     { level: 3, text: "Je n'ai jamais testé le sexe tantrique, un massage intégral à l'huile ou le edging." },
     { level: 3, text: "Je n'ai jamais eu envie d'embrasser ou plus avec quelqu'un que j'ai découvert ce soir." },
-    { level: 3, text: "Je n'ai jamais fait une dinguerie sexuelle que je n'ai encore racontée à absolument aucun de mes amis." }
+    { level: 3, text: "Je n'ai jamais fait une dinguerie sexuelle que je n'ai encore racontée à absolument aucun de mes amis." },
+    { level: 3, text: "Je n'ai jamais fait l'amour devant un grand miroir exprès pour regarder." },
+    { level: 3, text: "Je n'ai jamais eu de marque (griffure, suçon, morsure) impossible à cacher le lendemain." },
+    { level: 3, text: "Je n'ai jamais envoyé un message très chaud au mauvais destinataire (famille, boulot, mauvais groupe !)." },
+    { level: 3, text: "Je n'ai jamais couché avec un ex plus d'un an après notre séparation officielle." },
+    { level: 3, text: "Je n'ai jamais fait l'amour sur une table de cuisine, un bureau ou une machine à laver en marche." },
+    { level: 3, text: "Je n'ai jamais enlevé mes sous-vêtements discrètement avant ou pendant une sortie pour provoquer mon/ma partenaire." },
+    { level: 3, text: "Je n'ai jamais eu un rapport tellement bruyant que j'ai eu honte de croiser les colocs ou voisins le lendemain matin." },
+    { level: 3, text: "Je n'ai jamais couché avec quelqu'un de nationalité étrangère avec qui on parlait à peine la même langue." },
+    { level: 3, text: "Je n'ai jamais testé le strip-tease intégral pour quelqu'un." },
+    { level: 3, text: "Je n'ai jamais arrêté une dispute en finissant directement au lit dans la minute qui suivait." }
   ],
 
   // 3. QUI DANS LA PIÈCE... (75 cartes : À 3-2-1 tout le monde pointe du doigt !)
@@ -230,6 +284,14 @@ window.PARTY_DATA_CORE = {
     { level: 1, text: "Qui a le rire le plus reconnaissable à 50 mètres ?" },
     { level: 1, text: "Qui dans la pièce va avoir la plus grosse gueule de bois demain le 1er janvier à midi ?" },
     { level: 1, text: "Qui est le pilier de soirée qui ambiancerait même une salle d'attente chez le dentiste ?" },
+    { level: 1, text: "Qui dans la pièce pourrait survivre une semaine entière rien qu'avec des pâtes au beurre et du café ?" },
+    { level: 1, text: "Qui a le plus de chances d'égarer sa veste ou son verre 12 fois au cours de cette soirée ?" },
+    { level: 1, text: "Qui dans la pièce ferait le meilleur candidat de télé-réalité rien que pour le drama ?" },
+    { level: 1, text: "Qui a toujours les ragots avant tout le monde sans même rien demander ?" },
+    { level: 1, text: "Qui dans la pièce est capable de s'endormir absolument n'importe où (chaise, tapis, escalier) ?" },
+    { level: 1, text: "Qui est le plus susceptible de lancer un karaoké improvisé à 3h15 du matin ?" },
+    { level: 1, text: "Qui dans la pièce dit toujours « Ce soir je rentre tôt » et ferme la soirée à 6h ?" },
+    { level: 1, text: "Qui a le téléphone avec l'écran le plus explosé ou la galerie la plus saturée (50 000 photos) ?" },
 
     // ================= LEVEL 2 : SPICY & RED FLAGS (25 cartes) =================
     { level: 2, text: "Qui dans la pièce est le/la plus susceptible d'envoyer un message à son ex à 00h02 ce soir ?" },
@@ -257,6 +319,14 @@ window.PARTY_DATA_CORE = {
     { level: 2, text: "Qui dans la pièce embrasse probablement le mieux ?" },
     { level: 2, text: "Qui a le plus de chances de se réveiller demain avec zéro souvenir de ce qui s'est passé entre 1h et 4h ?" },
     { level: 2, text: "Qui dans la pièce attire systématiquement les « bad boys » ou les personnes toxiques ?" },
+    { level: 2, text: "Qui dans la pièce serait capable de tomber sous le charme d'un serveur / d'une serveuse en 12 secondes ?" },
+    { level: 2, text: "Qui cache le mieux son jeu derrière une tête d'ange ?" },
+    { level: 2, text: "Qui dans la pièce a le plus de mal à avouer quand quelqu'un lui plaît vraiment ?" },
+    { level: 2, text: "Qui pourrait finir en couple avec quelqu'un présent dans cette maison d'ici l'été 2027 ?" },
+    { level: 2, text: "Qui dans la pièce a l'ex le/la plus psychopathe ?" },
+    { level: 2, text: "Qui stalke le plus vite l'Instagram d'une personne à peine 3 minutes après l'avoir rencontrée ?" },
+    { level: 2, text: "Qui dans la pièce a le charme le plus dangereux après minuit ?" },
+    { level: 2, text: "Qui donnerait son numéro en soirée sur un simple pari ?" },
 
     // ================= LEVEL 3 : HARD & HOT +18 (25 cartes) =================
     { level: 3, text: "Qui dans la pièce a secrètement le body count le plus élevé ?" },
@@ -283,6 +353,14 @@ window.PARTY_DATA_CORE = {
     { level: 3, text: "Qui est le/la meilleur(e) pour envoyer des sextos qui font perdre la tête ?" },
     { level: 3, text: "Qui dans la pièce a déjà couché avec deux personnes qui se connaissaient très bien ?" },
     { level: 3, text: "Qui serait le plus à l'aise sur une plage naturiste ou dans un club libertin par curiosité ?" },
-    { level: 3, text: "Qui dans la pièce fait le plus fantasmer les gens sans même le savoir ?" }
+    { level: 3, text: "Qui dans la pièce fait le plus fantasmer les gens sans même le savoir ?" },
+    { level: 3, text: "Qui dans la pièce a clairement le plus d'imagination au lit ?" },
+    { level: 3, text: "Qui serait le/la plus capable de le faire dans un avion ou un train de nuit ?" },
+    { level: 3, text: "Qui dans la pièce a la collection de sous-vêtements / lingerie la plus sexy ?" },
+    { level: 3, text: "Qui a le plus de chances d'avoir déjà testé les menottes ou le bandeau sur les yeux ?" },
+    { level: 3, text: "Qui dans la pièce ne dit jamais non à un deuxième (ou troisième) round ?" },
+    { level: 3, text: "Qui a déjà reçu les sextos ou nudes les plus audacieux ?" },
+    { level: 3, text: "Qui dans la pièce serait le/la meilleur(e) coup d'un soir selon son énergie générale ?" },
+    { level: 3, text: "Qui pourrait totalement craquer avant la fin de cette nuit du Nouvel An ?" }
   ]
 };

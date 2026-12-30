@@ -26,6 +26,14 @@ window.PARTY_DATA_MODES = {
       { level: 1, text: "{joueur}, quelle est la pire note ou appréciation de prof/boss que tu aies eue dans ta vie ?" },
       { level: 1, text: "{joueur}, si tu devais échanger ta vie pendant une semaine avec quelqu'un dans ce salon, ce serait qui ?" },
       { level: 1, text: "{joueur}, quelle célébrité tout le monde trouve incroyable alors que toi tu ne comprends pas du tout la hype ?" },
+      { level: 1, text: "{joueur}, quelle est l'anecdote de soirée que tes amis ressortent à chaque fois pour te charrier ?" },
+      { level: 1, text: "{joueur}, quel est le pire mensonge que tu as dit à tes parents quand tu étais ado et qu'ils croient encore aujourd'hui ?" },
+      { level: 1, text: "{joueur}, si tu étais arrêté(e) par la police demain matin, tout le salon penserait que c'est pour quelle raison ?" },
+      { level: 1, text: "{joueur}, quelle est la chose la plus bizarre que tu fais quand tu es tout(e) seul(e) chez toi ?" },
+      { level: 1, text: "{joueur}, quel est ton pire défaut en amitié ou en colocation ?" },
+      { level: 1, text: "{joueur}, quelle est la personne la plus connue (ou certifiée) dans tes DM ou contacts ?" },
+      { level: 1, text: "{joueur}, quel est ton souvenir le plus mémorable (ou chaotique) d'un ancien Nouvel An ?" },
+      { level: 1, text: "{joueur}, à première vue, qui ici serait ton meilleur complice pour faire une bêtise à 3h du mat ?" },
 
       // === LEVEL 2 : SPICY & DOSSIERS (24 cartes) ===
       { level: 2, text: "{joueur}, qui dans cette pièce a le plus de charme selon toi (interdit de désigner tes amis proches d'avant ce soir !) ?" },
@@ -52,6 +60,14 @@ window.PARTY_DATA_MODES = {
       { level: 2, text: "{joueur}, quelle est la dernière personne à qui tu as envoyé un cœur ou un message de flirt ?" },
       { level: 2, text: "{joueur}, as-tu déjà caché une relation ou un coup d'un soir à tes meilleurs amis parce que tu savais qu'ils allaient te juger ?" },
       { level: 2, text: "{joueur}, à quand remonte ton dernier baiser (date exacte) ?" },
+      { level: 2, text: "{joueur}, quel est le pire tue-l'amour qui t'a fait perdre tout intérêt pour quelqu'un en 5 secondes ?" },
+      { level: 2, text: "{joueur}, si tu devais noter ta vie sentimentale de 2026 comme un film, quel serait le titre ?" },
+      { level: 2, text: "{joueur}, quelle est la personne que tu regrettes de ne PAS avoir embrassée quand tu en avais l'occasion ?" },
+      { level: 2, text: "{joueur}, as-tu déjà fait semblant de ne pas voir un message pendant des heures pour faire l'inaccessible ?" },
+      { level: 2, text: "{joueur}, quel est le compliment le plus marquant (ou le plus osé) qu'on t'ait jamais fait ?" },
+      { level: 2, text: "{joueur}, parmi toutes les personnes présentes ce soir, qui a le plus beau sourire ou le regard le plus intense ?" },
+      { level: 2, text: "{joueur}, as-tu déjà eu une aventure qui a ruiné (ou compliqué) une amitié ?" },
+      { level: 2, text: "{joueur}, quelle est la disquette la plus culottée qu'on t'ait sortie — et est-ce que ça a marché ?" },
 
       // === LEVEL 3 : HARD & HOT +18 (25 cartes) ===
       { level: 3, text: "{joueur}, quel est ton fantasme numéro 1 que tu n'as pas encore réalisé (et que tu aimerais tester en 2027) ?" },
@@ -78,7 +94,15 @@ window.PARTY_DATA_MODES = {
       { level: 3, text: "{joueur}, as-tu déjà coupé court en plein milieu d'un acte parce que c'était vraiment catastrophique ?" },
       { level: 3, text: "{joueur}, quel détail physique chez quelqu'un dans cette pièce t'attire le plus au premier coup d'œil ?" },
       { level: 3, text: "{joueur}, as-tu déjà simulé, et combien de fois environ ?" },
-      { level: 3, text: "{joueur}, quel est le secret +18 sur toi qui choquerait le plus les personnes qui viennent de te rencontrer ce soir ?" }
+      { level: 3, text: "{joueur}, quel est le secret +18 sur toi qui choquerait le plus les personnes qui viennent de te rencontrer ce soir ?" },
+      { level: 3, text: "{joueur}, quelle est la chose qui t'excite instantanément mais que tu oses rarement demander dès le début ?" },
+      { level: 3, text: "{joueur}, quel est le message le plus chaud que tu aies reçu cette année (résume le contenu) ?" },
+      { level: 3, text: "{joueur}, préfères-tu faire l'amour en musique (quelle playlist ?) ou sans aucune musique ?" },
+      { level: 3, text: "{joueur}, quelle est ta plus grosse fierté au lit selon les retours qu'on t'a faits ?" },
+      { level: 3, text: "{joueur}, as-tu déjà eu un fou rire, une panne ou un moment ultra gênant tout nu(e) ? Raconte !" },
+      { level: 3, text: "{joueur}, quel est le vêtement ou sous-vêtement chez l'autre qui te fait perdre la tête à coup sûr ?" },
+      { level: 3, text: "{joueur}, combien de temps au minimum te faut-il pour savoir si tu as envie de coucher avec quelqu'un ?" },
+      { level: 3, text: "{joueur}, y a-t-il une expérience +18 que tu t'étais juré de ne jamais faire et que tu as finalement testée ?" }
     ],
     dare: [
       // === LEVEL 1 : BRISE-GLACE (22 cartes) ===
@@ -104,6 +128,14 @@ window.PARTY_DATA_MODES = {
       { level: 1, text: "{joueur}, fais deviner un film culte en mimant uniquement, sans aucun son, en moins de 30 secondes." },
       { level: 1, text: "{joueur}, mets un genou à terre et fais une demande en amitié solennelle pour 2027 à {cible}." },
       { level: 1, text: "{joueur}, garde un visage totalement impassible pendant que 3 personnes essaient de te faire craquer pendant 20 secondes." },
+      { level: 1, text: "{joueur}, fais le commentateur sportif surexcité pendant 25 secondes en décrivant tout ce que fait {cible} !" },
+      { level: 1, text: "{joueur}, laisse {cible} regarder tes 5 derniers emojis utilisés et inventer une histoire sur ta vie avec." },
+      { level: 1, text: "{joueur}, fais un selfie collectif avec tes 4 voisins immédiats en imposant une grimace obligatoire à tout le monde !" },
+      { level: 1, text: "{joueur}, parle uniquement en posant des questions pendant les 3 prochains tours (première phrase affirmative = {penalite_2}) !" },
+      { level: 1, text: "{joueur}, présente {cible} au reste du salon comme si c'était une star internationale qui vient d'entrer en boîte VIP." },
+      { level: 1, text: "{joueur}, montre la toute première photo tout en haut de tes Favoris dans ta galerie (ou prends {penalite_2})." },
+      { level: 1, text: "{joueur}, trinque avec {cible} en improvisant un proverbe philosophique totalement inventé qui a l'air profond." },
+      { level: 1, text: "{joueur}, tiens en équilibre sur un pied les yeux fermés pendant 20 secondes (chute = {penalite_2}) !" },
 
       // === LEVEL 2 : SPICY & RAPPROCHEMENTS (24 cartes) ===
       { level: 2, text: "{joueur}, laisse {cible} liker 3 vieilles photos d'une personne choisie dans tes abonnements Instagram ! Refus = {penalite_3}." },
@@ -130,6 +162,14 @@ window.PARTY_DATA_MODES = {
       { level: 2, text: "{joueur}, fais ton regard le plus séducteur possible à {cible} pendant 10 secondes pendant que tout le salon observe en silence." },
       { level: 2, text: "{joueur}, enlève un vêtement non essentiel (pull, veste, ceinture, montre) ou prends {penalite_2}." },
       { level: 2, text: "{joueur}, laisse {cible} sentir ton parfum dans ton cou de très près et lui donner une note sur 10 ! {variante_couple}" },
+      { level: 2, text: "{joueur}, fais deviner à {cible} un compliment en l'écrivant lettre par lettre avec ton doigt sur son avant-bras ! {variante_couple}" },
+      { level: 2, text: "{joueur}, montre la dernière personne qui a liké une de tes stories Instagram !" },
+      { level: 2, text: "{joueur}, regarde {cible} droit dans les yeux et sors-lui ta meilleure disquette improvisée sans rigoler : le salon vote si ça passe ou ça casse !" },
+      { level: 2, text: "{joueur}, laisse ton voisin envoyer un emoji « 🥂 » sans contexte à la 3e conversation de tes DM Instagram." },
+      { level: 2, text: "{joueur}, danse collé dos-à-dos ou bras dessus-dessous pendant 20 secondes avec {cible} sur la musique actuelle !" },
+      { level: 2, text: "{joueur}, avoue à haute voix qui était la toute première personne que tu as remarquée en entrant ce soir (ou prends {penalite_3})." },
+      { level: 2, text: "{joueur}, fais un massage des mains de 25 secondes à {cible} en maintenant la discussion normalement. {variante_couple}" },
+      { level: 2, text: "{joueur}, lis à voix haute la bio ou dernière légende Instagram que tu as postée avec un ton ultra séducteur." },
 
       // === LEVEL 3 : HARD & HOT +18 (25 cartes) ===
       { level: 3, text: "{joueur}, fais un bisou lent dans le cou de {cible} (3 secondes). Refus = {penalite_4} ! {variante_couple}" },
@@ -156,7 +196,15 @@ window.PARTY_DATA_MODES = {
       { level: 3, text: "{joueur}, trace lentement avec ton index le contour des lèvres et de la mâchoire de {cible} en tenant le regard 10 secondes. {variante_couple}" },
       { level: 3, text: "{joueur}, désigne les 3 personnes les plus hot de la soirée et fais-leur chacune un bisou (joue ou cou au choix de la personne !) {variante_couple}" },
       { level: 3, text: "{joueur}, laisse le salon te poser UNE question +18 collective à laquelle tu as interdiction d'utiliser de Joker (ou finis ton verre cul sec) !" },
-      { level: 3, text: "{joueur}, fais deviner un mot coquin choisi par ton voisin uniquement en le murmurant/mimant sans prononcer les consonnes." }
+      { level: 3, text: "{joueur}, fais deviner un mot coquin choisi par ton voisin uniquement en le murmurant/mimant sans prononcer les consonnes." },
+      { level: 3, text: "{joueur}, embrasse doucement l'intérieur du poignet puis le cou de {cible} en gardant le contact visuel. Refus = {penalite_4} ! {variante_couple}" },
+      { level: 3, text: "{joueur}, laisse {cible} passer ses mains dans tes cheveux / ta nuque pendant 15 secondes les yeux fermés. {variante_couple}" },
+      { level: 3, text: "{joueur}, enlève un accessoire ou vêtement en faisant un mini show de 10 secondes sur le rythme de la musique !" },
+      { level: 3, text: "{joueur}, murmure à l'oreille de {cible} ton fantasme le plus inavouable : {cible} n'a le droit de réagir que par une note sur 10 devant le salon ! {variante_couple}" },
+      { level: 3, text: "{joueur}, bois une gorgée directement dans le verre tenu par {cible} sans utiliser tes mains, à moins de 10 cm de son visage. {variante_couple}" },
+      { level: 3, text: "{joueur}, donne une note sur 10 au sex-appeal de ta tenue de ce soir, puis laisse le salon voter s'ils mettent plus ou moins !" },
+      { level: 3, text: "{joueur}, plaque doucement tes mains contre le mur de chaque côté de {cible} (façon scène de film) et tiens son regard 10 secondes sans rire ! {variante_couple}" },
+      { level: 3, text: "{joueur}, réponds par OUI ou NON sans aucun détail à 3 questions +18 rafale posées par 3 personnes différentes du salon !" }
     ],
     jokers: [
       "Cul sec de la moitié de ton verre (ou un grand verre d'eau gazeuse citronnée d'une traite) !",
@@ -195,6 +243,12 @@ window.PARTY_DATA_MODES = {
     { level: 1, tag: "Red Flag ou OK ?", left: "OK : Laisser le réveil sonner 6 fois toutes les 5 min", right: "Red Flag criminel : 1 seul réveil sinon divorce" },
     { level: 1, tag: "Tu préfères", left: "Dire tout haut absolument tout ce que tu penses pendant 24h", right: "Ne plus pouvoir toucher ton téléphone pendant 1 mois" },
     { level: 1, tag: "Éternel Débat", left: "Chocolatine / Beurre salé / Sud", right: "Pain au chocolat / Classique / Nord & Paris" },
+    { level: 1, tag: "Tu préfères", left: "Avoir un chef privé gratuit à vie chez toi", right: "Avoir un chauffeur + billets d'avion gratuits à vie" },
+    { level: 1, tag: "Soirée", left: "Team Cocktails sucrés / Champagne", right: "Team Bière / Hard sec / Shots" },
+    { level: 1, tag: "Red Flag ou OK ?", left: "OK : Mettre des claquettes-chaussettes pour aller chercher du pain", right: "Red Flag vestimentaire : Interdit par la loi" },
+    { level: 1, tag: "Tu préfères", left: "Revivre tes 18 ans avec ton cerveau d'aujourd'hui", right: "Sauter directement à 30 ans avec 2 millions d'euros sur ton compte" },
+    { level: 1, tag: "Colocation", left: "Vivre seul(e) dans un petit studio tranquille", right: "Vivre en grande coloc dans une maison géante animée H24" },
+    { level: 1, tag: "Musique", left: "Rap FR / Afro / Shatta toute la nuit", right: "Électro / House / Années 2000 & Pop toute la nuit" },
 
     // === LEVEL 2 : RELATIONS, EX & RED FLAGS (20 cartes) ===
     { level: 2, tag: "Red Flag ou OK ?", left: "OK : Rester très ami(e) avec son ex et le/la voir en tête-à-tête", right: "Red Flag : Hors de question, c'est louche à 100 %" },
@@ -217,6 +271,12 @@ window.PARTY_DATA_MODES = {
     { level: 2, tag: "Ghosting", left: "Après 1 seul date moyen, ne plus écrire des deux côtés c'est ok", right: "Toujours envoyer un message clair même après 1 seul verre" },
     { level: 2, tag: "Red Flag ou OK ?", left: "OK : Avoir un(e) « meilleur(e) ami(e) » avec qui il s'est déjà passé un truc il y a 3 ans", right: "Red Flag : Impossible à accepter en couple" },
     { level: 2, tag: "Ce Soir", left: "Team « Je suis venu(e) juste pour passer une bonne soirée entre potes »", right: "Team « Si une belle opportunité se présente avant 5h du mat... 👀 »" },
+    { level: 2, tag: "Red Flag ou OK ?", left: "OK : Stalker toute la famille de son date avant même le 1er verre", right: "Red Flag : C'est flippant, gardez la surprise" },
+    { level: 2, tag: "Tu préfères", left: "Sortir avec quelqu'un qui répond en 3 secondes H24 (très collant)", right: "Sortir avec quelqu'un qui met 9 heures à répondre (très indépendant)" },
+    { level: 2, tag: "Séduction", left: "Craquer sur l'humour et la répartie avant tout", right: "Craquer sur le regard, la voix et l'attitude avant tout" },
+    { level: 2, tag: "Red Flag ou OK ?", left: "OK : Partir dormir sans régler une dispute de couple", right: "Red Flag : Impossible de fermer l'œil tant que c'est pas réglé" },
+    { level: 2, tag: "Tu préfères", left: "Être le/la seul(e) célibataire dans une soirée remplie de couples", right: "Être en couple à distance à 10 000 km pendant 1 an" },
+    { level: 2, tag: "Ex & Passé", left: "Supprimer 100 % des photos avec son ex dès la rupture", right: "Garder les photos souvenirs archivées, ça fait partie de la vie" },
 
     // === LEVEL 3 : DILEMMES HARD & HOT +18 (20 cartes) ===
     { level: 3, tag: "Dilemme +18", left: "Sexe incroyable 10/10 mais discussions moyennes au quotidien", right: "Complicité 10/10 mais sexe très classique 5/10 toute l'année" },
@@ -238,7 +298,13 @@ window.PARTY_DATA_MODES = {
     { level: 3, tag: "Jouets & Kinks", left: "Pour intégrer jouets, bandeaux, menottes et jeux à deux", right: "100 % naturel sans aucun accessoire" },
     { level: 3, tag: "Tu préfères", left: "Coucher avec quelqu'un qui parle comme un personnage d'anime au lit", right: "Coucher avec quelqu'un qui te fait un débrief PowerPoint à la fin" },
     { level: 3, tag: "Vérité Cash", left: "J'ai déjà simulé (ou menti sur mon plaisir) pour faire plaisir", right: "100 % authentique à chaque fois, je ne simule jamais" },
-    { level: 3, tag: "Verdict de Minuit", left: "J'embrasserais volontiers quelqu'un de cette soirée à minuit", right: "Ma bouche reste réservée (en couple ou difficile ce soir !)" }
+    { level: 3, tag: "Verdict de Minuit", left: "J'embrasserais volontiers quelqu'un de cette soirée à minuit", right: "Ma bouche reste réservée (en couple ou difficile ce soir !)" },
+    { level: 3, tag: "Dilemme +18", left: "Sous la douche / dans un jacuzzi", right: "Sur le canapé / contre un mur dans l'urgence" },
+    { level: 3, tag: "Tu préfères", left: "Un(e) partenaire qui prend 100 % des initiatives au lit", right: "Guider et diriger exactement ce que tu veux" },
+    { level: 3, tag: "Tension", left: "3 heures de teasing et regards en soirée avant de rentrer ensemble", right: "S'éclipser discrètement en plein milieu de la soirée" },
+    { level: 3, tag: "Tu préfères", left: "Ne pouvoir le faire que le matin entre 7h et 10h", right: "Ne pouvoir le faire que la nuit entre minuit et 4h" },
+    { level: 3, tag: "Confession +18", left: "J'aime quand c'est un peu brutal / griffures / cheveux tirés", right: "Je préfère quand c'est sensuel, lent et intense" },
+    { level: 3, tag: "Audace", left: "Partant(e) pour tester un nouveau fantasme dès janvier 2027", right: "Déjà très satisfait(e) de mes classiques actuels" }
   ],
 
   // 6. 7 SECONDES CHRONO (66 cartes : Duel sous haute pression avec timer de 7s !)
@@ -266,6 +332,12 @@ window.PARTY_DATA_MODES = {
     { level: 1, text: "Cite 3 qualités de la personne en face de toi !" },
     { level: 1, text: "Cite 3 sujets à éviter absolument au repas de Noël en famille !" },
     { level: 1, text: "Cite 3 choses que tu achèterais dès demain si tu gagnais au Loto !" },
+    { level: 1, text: "Cite 3 chansons françaises impossibles à ne pas chanter en hurlant !" },
+    { level: 1, text: "Cite 3 séries sur lesquelles tu peux passer une nuit blanche !" },
+    { level: 1, text: "Cite 3 trucs insupportables dans les transports en commun !" },
+    { level: 1, text: "Cite 3 plats que tu sais vraiment cuisiner sans recette !" },
+    { level: 1, text: "Cite 3 qualités indispensables chez un(e) meilleur(e) pote !" },
+    { level: 1, text: "Cite 3 excuses quand tu n'as pas écouté ce que quelqu'un vient de te raconter !" },
 
     // === LEVEL 2 : SPICY & DOSSIERS (22 cartes) ===
     { level: 2, text: "Cite 3 Red Flags éliminatoires dès le premier rendez-vous !" },
@@ -290,6 +362,12 @@ window.PARTY_DATA_MODES = {
     { level: 2, text: "Cite 3 façons discrètes de cacher un suçon !" },
     { level: 2, text: "Cite 3 chansons parfaites pour conclure en fin de soirée !" },
     { level: 2, text: "Cite 3 choses qu'on regrette d'avoir envoyées le lendemain matin au réveil !" },
+    { level: 2, text: "Cite 3 signes qu'une personne en pince secrètement pour toi !" },
+    { level: 2, text: "Cite 3 pires phrases à dire pendant un premier rendez-vous !" },
+    { level: 2, text: "Cite 3 raisons de stalker quelqu'un à 2h du matin !" },
+    { level: 2, text: "Cite 3 trucs qui rendent quelqu'un instantanément ultra séduisant(e) !" },
+    { level: 2, text: "Cite 3 mensonges classiques des mecs ou des filles sur les applis de rencontre !" },
+    { level: 2, text: "Cite 3 endroits parfaits pour un premier baiser !" },
 
     // === LEVEL 3 : HARD & HOT +18 (22 cartes) ===
     { level: 3, text: "Cite 3 positions sexuelles SANS dire missionnaire ni levrette !" },
@@ -313,7 +391,13 @@ window.PARTY_DATA_MODES = {
     { level: 3, text: "Cite 3 phrases qu'on peut dire au lit ET pendant un déménagement !" },
     { level: 3, text: "Cite 3 vêtements ou sous-vêtements les plus sexy selon toi !" },
     { level: 3, text: "Cite 3 bruits ou réactions qui prouvent que c'était très réussi !" },
-    { level: 3, text: "Cite 3 résolutions +18 à tester en 2027 !" }
+    { level: 3, text: "Cite 3 résolutions +18 à tester en 2027 !" },
+    { level: 3, text: "Cite 3 endroits d'un appartement où le faire hors de la chambre !" },
+    { level: 3, text: "Cite 3 choses qui font grimper la température en moins de 10 secondes !" },
+    { level: 3, text: "Cite 3 mots interdits aux moins de 18 ans !" },
+    { level: 3, text: "Cite 3 excuses bidons quand tes voisins t'entendent faire du bruit la nuit !" },
+    { level: 3, text: "Cite 3 détails qui différencient un coup moyen d'un coup inoubliable !" },
+    { level: 3, text: "Cite 3 phrases qu'on peut dire au lit ET en montant un meuble IKEA !" }
   ],
 
   // 7. MISSIONS SECRÈTES AVANT MINUIT (40 missions uniques numérotées #01 à #40)
@@ -358,7 +442,17 @@ window.PARTY_DATA_MODES = {
     "Fais toucher du bois à quelqu'un pour conjurer le mauvais sort avant 2027.",
     "Obtiens la pire anecdote de voyage ou de soirée de quelqu'un que tu ne connaissais pas avant ce soir.",
     "Fais croire que tu as une résolution 2027 complètement folle (ex: traverser la France en trottinette, arrêter les voyelles le mardi) pendant 2 minutes.",
-    "Sois la toute première personne après les 12 coups de minuit à trinquer avec quelqu'un que tu ne connaissais pas à 20h !"
+    "Sois la toute première personne après les 12 coups de minuit à trinquer avec quelqu'un que tu ne connaissais pas à 20h !",
+    "Fais deviner ton signe astrologique à quelqu'un en lui donnant uniquement 3 de tes pires défauts.",
+    "Réussis à placer l'expression « C'est carrément mystique » 3 fois dans une discussion sérieuse sans te faire démasquer.",
+    "Convaincs quelqu'un de faire un mini concours d'équilibre sur un pied avec toi au milieu d'une conversation normale.",
+    "Obtiens qu'une personne te recommande son film ou sa série préférée et promets solennellement de regarder l'épisode 1 le 1er janvier.",
+    "Fais trinquer un groupe d'au moins 4 personnes en l'honneur d'un événement totalement fictif (ex: les 10 ans de l'invention du grille-pain).",
+    "Réussis à faire dire à quelqu'un le mot « Champagne » 3 fois en moins de 2 minutes.",
+    "Demande à quelqu'un de noter ta tenue du Nouvel An sur 10 avec une argumentation digne de Cristina Cordula.",
+    "Trouve quelqu'un qui est parti dans le même pays de vacances que toi récemment et comparez vos anecdotes.",
+    "Fais croire pendant 2 minutes que tu sais lire l'avenir dans la mousse ou les bulles du verre de ton voisin.",
+    "Obtiens un high-five enthousiaste de 5 personnes différentes en moins de 3 minutes sans expliquer pourquoi !"
   ],
 
   // 8. BOÎTE À DOSSIERS ANONYMES : Idées d'inspiration + Dossiers bonus + Toasts de Minuit

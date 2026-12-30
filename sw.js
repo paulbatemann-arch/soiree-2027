@@ -1,4 +1,4 @@
-const CACHE_NAME = "nye-party-2027-v5";
+const CACHE_NAME = "nye-party-2027-v6";
 const ASSETS = ["./", "./index.html", "./styles.css", "./data-core.js", "./data-modes.js", "./app.js", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
