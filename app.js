@@ -65,6 +65,7 @@
     const fallback = {
       setupDone: false,
       useNames: true,
+      playerMode: "all", // "all" (tous les invités participent) | "custom" (sélection de qui joue) | "none" (sans prénoms)
       intensity: "1",
       autoCounter: 0,
       alcoholMode: true,
@@ -99,7 +100,8 @@
   }
 
   function getActivePlayers() {
-    if (!state.useNames) return [];
+    if (state.playerMode === "none" || !state.useNames) return [];
+    if (state.playerMode === "all") return state.players || [];
     return (state.players || []).filter((p) => p.present !== false);
   }
 
@@ -599,22 +601,22 @@
   function renderHomeHTML() {
     const dossierCount = state.dossiers.length;
     const activeCount = getActivePlayers().length;
-    const coupledCount = (state.players || []).filter((p) => p.present !== false && p.inCouple).length;
+    const coupledCount = getActivePlayers().filter((p) => p.inCouple).length;
+    const modeSummary =
+      state.playerMode === "none" || !state.useNames
+        ? `<strong>Mode sans prénoms</strong> actif.`
+        : state.playerMode === "all"
+          ? `<strong>Tous les invités participent (${activeCount})</strong> • ${coupledCount} coché${coupledCount > 1 ? "s" : ""} 💍 en couple.`
+          : `<strong>${activeCount} joueurs sélectionnés</strong> sur ${state.players.length} • ${coupledCount} 💍 en couple.`;
 
     return `
       <div class="hero-banner">
         <div class="hero-text">
           <h1>Soirée de Garance & Valentine 🥂</h1>
-          <p>
-            ${
-              state.useNames
-                ? `<strong>${activeCount} invités prêts</strong> (${coupledCount} coché${coupledCount > 1 ? "s" : ""} 💍 en couple). Touche <strong>💍 Couples</strong> pour ajuster les présents ou statuts !`
-                : `<strong>Mode Grand Salon (sans prénoms)</strong> actif. Touche <strong>👥</strong> pour activer les prénoms !`
-            }
-          </p>
+          <p>${modeSummary} Touche <strong>👥 Qui joue</strong> pour changer !</p>
         </div>
         <button class="nav-pill" id="btn-hero-roster" style="flex-shrink:0;border-color:var(--border-highlight);color:var(--gold);">
-          💍 Couples
+          👥 Qui joue
         </button>
       </div>
 
@@ -961,6 +963,8 @@
     document.getElementById("btn-reroll-player")?.addEventListener("click", prepareTodTurn);
     document.getElementById("btn-enable-names")?.addEventListener("click", () => {
       state.useNames = true;
+      state.playerMode = "all";
+      state.playerTurnQueue = [];
       saveState();
       prepareTodTurn();
     });
@@ -1273,21 +1277,26 @@
     const body = document.getElementById("modal-body");
     const scrollPos = body.scrollTop;
 
+    if (!state.playerMode) {
+      state.playerMode = state.useNames ? "all" : "none";
+    }
+
     // Liste unique triée par ordre alphabétique (aucune séparation ni mention de groupe affichée !)
     const sortedPlayers = state.players
       .map((p, idx) => ({ p, idx }))
       .sort((a, b) => a.p.name.localeCompare(b.p.name, "fr"));
 
-    const presentTotal = state.players.filter((p) => p.present !== false).length;
+    const customSelectedCount = state.players.filter((p) => p.present !== false).length;
+    const effectiveCount = getActivePlayers().length;
 
     const unifiedRowsHTML = sortedPlayers
       .map(({ p, idx }) => {
-        const isPresent = p.present !== false;
+        const isParticipating = state.playerMode === "all" ? true : state.playerMode === "custom" ? p.present !== false : false;
         const isCoupled = Boolean(p.inCouple);
         return `
-          <div class="roster-row ${isPresent ? "" : "absent"}">
+          <div class="roster-row ${state.playerMode === "custom" && !isParticipating ? "absent" : ""}">
             <button type="button" class="roster-presence-btn" data-tog-present="${idx}">
-              <span class="roster-check">${isPresent ? "✓" : ""}</span>
+              <span class="roster-check">${isParticipating ? "✓" : ""}</span>
               <span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</span>
             </button>
             <button type="button" class="roster-couple-btn ${isCoupled ? "coupled" : ""}" data-tog-couple="${idx}">
@@ -1320,23 +1329,38 @@
 
     body.innerHTML = `
       <div class="sheet-header">
-        <h2>${isWelcome ? "🥂 Invités & Statuts Couples" : "👥 Invités & Couples"}</h2>
+        <h2>${isWelcome ? "🥂 Qui joue & Statuts Couples" : "👥 Qui joue & Couples"}</h2>
         <button class="close-btn" id="dlg-close">✕</button>
       </div>
 
-      <p class="card-subhint" style="margin:0;text-align:left;line-height:1.38;">
-        Coche qui est <strong>💍 En couple</strong> (protégés sur les défis séduction/bisous) et décoche les éventuels absents :
-      </p>
-
-      <div class="setting-row" style="padding:10px 12px;">
-        <div class="setting-info">
-          <strong>Afficher les prénoms dans les cartes</strong>
-          <span>${presentTotal}/${state.players.length} invités présents sélectionnés</span>
-        </div>
-        <button class="toggle-pill ${state.useNames ? "on" : ""}" id="tog-use-names">
-          ${state.useNames ? "🎯 Prénoms ON" : "🌐 Sans prénoms"}
+      <div class="participation-selector" role="group" aria-label="Mode de participation">
+        <button type="button" class="part-mode-btn ${state.playerMode === "all" ? "active" : ""}" data-pmode="all">
+          <strong>🎉 Tous les joueurs (${state.players.length})</strong>
+          <span>Tout le monde participe directement</span>
+        </button>
+        <button type="button" class="part-mode-btn ${state.playerMode === "custom" ? "active" : ""}" data-pmode="custom">
+          <strong>🎯 Choisir qui joue</strong>
+          <span>Sélectionner uniquement les présents / la table</span>
+        </button>
+        <button type="button" class="part-mode-btn full-width ${state.playerMode === "none" ? "active" : ""}" data-pmode="none">
+          <strong>🌐 Jouer sans prénoms affichés</strong>
+          <span>Mode libre grand salon</span>
         </button>
       </div>
+
+      ${
+        state.playerMode === "custom"
+          ? `<div class="quick-select-toolbar">
+              <span style="font-size:0.78rem;font-weight:800;color:var(--gold);">
+                🎯 ${customSelectedCount} joueur${customSelectedCount > 1 ? "s" : ""} coché${customSelectedCount > 1 ? "s" : ""}
+              </span>
+              <div class="quick-select-actions">
+                <button type="button" class="quick-chip-btn" id="btn-uncheck-all">☐ Tout décocher</button>
+                <button type="button" class="quick-chip-btn" id="btn-check-all">☑️ Tout cocher</button>
+              </div>
+            </div>`
+          : ""
+      }
 
       ${
         initialSection === "scores"
@@ -1347,10 +1371,10 @@
           : ""
       }
 
-      <div class="roster-group-block">
+      <div class="roster-group-block" style="${state.playerMode === "none" ? "opacity:0.5;" : ""}">
         <div class="roster-group-title">
-          <span>🎉 Tous les invités (${presentTotal} présents)</span>
-          <span style="opacity:0.75;font-size:0.72rem;">Ordre A-Z</span>
+          <span>🎉 Liste des invités (${state.playerMode === "none" ? "prénoms désactivés" : `${effectiveCount} en jeu`})</span>
+          <span style="opacity:0.8;font-size:0.72rem;">Coche 💍 si en couple</span>
         </div>
         <div class="roster-list">${unifiedRowsHTML}</div>
       </div>
@@ -1373,34 +1397,90 @@
           : ""
       }
 
+      <div id="setup-warning" style="color:#fda4af;font-size:0.8rem;font-weight:700;text-align:center;display:none;">
+        ⚠️ Sélectionne au moins 2 joueurs qui participent (ou choisis « Jouer sans prénoms ») !
+      </div>
+
       <div class="sticky-sheet-footer">
         <button class="btn btn-gold" id="btn-finish-setup" style="width:100%;">
-          🚀 Valider & Lancer la Soirée !
+          🚀 Valider & Lancer (${state.playerMode === "none" ? "Sans prénoms" : `${effectiveCount} joueurs`})
         </button>
       </div>
     `;
 
     const closeSetup = () => {
+      if (state.playerMode === "custom" && customSelectedCount < 2) {
+        const warn = document.getElementById("setup-warning");
+        if (warn) {
+          warn.style.display = "block";
+          warn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        vibrate([60, 50, 60]);
+        return;
+      }
       state.setupDone = true;
       saveState();
       dlg.close();
-      render();
+      if (activeMode === "tod" && todPhase === "pick") {
+        prepareTodTurn();
+      } else {
+        render();
+      }
     };
 
     document.getElementById("dlg-close").onclick = closeSetup;
     document.getElementById("btn-finish-setup").onclick = closeSetup;
 
-    document.getElementById("tog-use-names").onclick = () => {
-      state.useNames = !state.useNames;
+    body.querySelectorAll("[data-pmode]").forEach((btn) => {
+      btn.onclick = () => {
+        const mode = btn.dataset.pmode;
+        state.playerMode = mode;
+        state.useNames = mode !== "none";
+        if (mode === "all") {
+          state.players.forEach((p) => (p.present = true));
+        }
+        state.playerTurnQueue = [];
+        vibrate(30);
+        saveState();
+        openPlayersModal(initialSection, isWelcome);
+        render();
+      };
+    });
+
+    document.getElementById("btn-uncheck-all")?.addEventListener("click", () => {
+      state.players.forEach((p) => (p.present = false));
+      state.playerTurnQueue = [];
+      vibrate(30);
       saveState();
       openPlayersModal(initialSection, isWelcome);
       render();
-    };
+    });
+
+    document.getElementById("btn-check-all")?.addEventListener("click", () => {
+      state.players.forEach((p) => (p.present = true));
+      state.playerTurnQueue = [];
+      vibrate(30);
+      saveState();
+      openPlayersModal(initialSection, isWelcome);
+      render();
+    });
 
     body.querySelectorAll("[data-tog-present]").forEach((btn) => {
       btn.onclick = () => {
         const idx = Number(btn.dataset.togPresent);
-        state.players[idx].present = state.players[idx].present === false ? true : false;
+        if (state.playerMode === "all") {
+          // Basculer automatiquement en sélection personnalisée si on décoche quelqu'un
+          state.playerMode = "custom";
+          state.useNames = true;
+          state.players.forEach((p, i) => (p.present = i !== idx));
+        } else if (state.playerMode === "none") {
+          state.playerMode = "custom";
+          state.useNames = true;
+          state.players.forEach((p, i) => (p.present = i === idx));
+        } else {
+          state.players[idx].present = state.players[idx].present === false ? true : false;
+        }
+        state.playerTurnQueue = [];
         saveState();
         openPlayersModal(initialSection, isWelcome);
         render();
@@ -1421,6 +1501,7 @@
     body.querySelectorAll("[data-del-player]").forEach((btn) => {
       btn.onclick = () => {
         state.players.splice(Number(btn.dataset.delPlayer), 1);
+        state.playerTurnQueue = [];
         saveState();
         openPlayersModal(initialSection, isWelcome);
         render();
@@ -1450,6 +1531,7 @@
         inCouple: false,
         missionId: (24 + state.players.length) % MODES.missions.length
       });
+      state.playerTurnQueue = [];
       saveState();
       openPlayersModal(initialSection, isWelcome);
       render();
