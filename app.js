@@ -84,10 +84,15 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
-      return Object.assign({}, fallback, parsed, {
+      const merged = Object.assign({}, fallback, parsed, {
         players: Array.isArray(parsed.players) && parsed.players.length ? parsed.players : fallback.players,
         clans: Array.isArray(parsed.clans) && parsed.clans.length ? parsed.clans : fallback.clans
       });
+      if (!merged.nhieR2) {
+        if (merged.seen) delete merged.seen["nhie_3"];
+        merged.nhieR2 = true;
+      }
+      return merged;
     } catch (_) {
       return fallback;
     }
@@ -179,6 +184,23 @@
   }
 
   // ================= HIDDEN INTER-CIRCLE & COUPLE-AWARE MATCHMAKING =================
+  const _kRx = /bisou|embrass|baiser|lèvres|bouche|belle et le clochard|body shot|lèche|lécher|mordre|glaçon|cou\b/i;
+
+  function _pSkip(a, b) {
+    if (!a || !b) return false;
+    const x = String(a).trim().toLowerCase();
+    const y = String(b).trim().toLowerCase();
+    const isP = (s) => s === "paul";
+    const isG = (s) => s === "enzo" || s === "thomas" || /^maxime\b/.test(s);
+    return (isP(x) && isG(y)) || (isP(y) && isG(x));
+  }
+
+  function _hasKissTarget(jName) {
+    const active = getActivePlayers();
+    if (active.length < 2) return true;
+    return active.some((p) => p.name !== jName && !_pSkip(jName, p.name));
+  }
+
   function pickTargetFor(jObj, candidatePool) {
     const others = candidatePool.filter((p) => p.name !== jObj.name);
     if (!others.length) return null;
@@ -254,7 +276,22 @@
 
   function formatCardText(rawText, level, forcedPair) {
     const hasCoupleTag = rawText.includes("{variante_couple}");
-    const pair = forcedPair || pickPlayerPair(level, hasCoupleTag);
+    let pair = forcedPair || pickPlayerPair(level, hasCoupleTag);
+
+    if (pair.hasNames && _kRx.test(rawText) && _pSkip(pair.joueur, pair.cible)) {
+      const active = getActivePlayers();
+      const jObj = active.find((p) => p.name === pair.joueur) || { name: pair.joueur, clan: "" };
+      const allowed = active.filter((p) => p.name !== pair.joueur && !_pSkip(pair.joueur, p.name));
+      if (allowed.length > 0) {
+        const allowedSingles = !pair.joueurInCouple && state.coupleSafe ? allowed.filter((p) => !p.inCouple) : [];
+        const rep = pickTargetFor(jObj, allowedSingles.length ? allowedSingles : allowed) || allowed[0];
+        pair = Object.assign({}, pair, {
+          cible: rep.name,
+          cibleInCouple: Boolean(rep.inCouple)
+        });
+      }
+    }
+
     let txt = rawText.replace(/\s*\{variante_couple\}/g, "");
 
     if (!pair.hasNames) {
@@ -330,10 +367,15 @@
     const pool = MODES.tod[actualKind].filter((c) => c.level === lvl);
 
     const avoidRomance = actualKind === "dare" && state.coupleSafe && todPlayerPair && todPlayerPair.joueurInCouple;
+    const avoidKissOnlyGroup = actualKind === "dare" && todPlayerPair && todPlayerPair.hasNames && !_hasKissTarget(todPlayerPair.joueur);
     const drawn = drawFromDeck(
       `tod_${actualKind}_${lvl}`,
       pool,
-      avoidRomance ? (card) => !card.text.includes("{variante_couple}") : null
+      avoidRomance || avoidKissOnlyGroup
+        ? (card) =>
+            (!avoidRomance || !card.text.includes("{variante_couple}")) &&
+            (!avoidKissOnlyGroup || !_kRx.test(card.text))
+        : null
     );
 
     const formatted = formatCardText(drawn.item.text, lvl, todPlayerPair);
@@ -392,7 +434,8 @@
       };
     } else if (activeMode === "nhie") {
       const pool = CORE.nhie.filter((c) => c.level === lvl);
-      const drawn = drawFromDeck(`nhie_${lvl}`, pool);
+      const deckKey = lvl === 3 ? "nhie_3_r2" : `nhie_${lvl}`;
+      const drawn = drawFromDeck(deckKey, pool);
       currentCard = {
         mode: "nhie",
         level: lvl,
